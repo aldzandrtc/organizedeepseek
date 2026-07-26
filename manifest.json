@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek Chat Organizer",
+  "version": "1.0.0",
+  "description": "Folders, search, and AI-assisted cleanup for DeepSeek chats, inside DeepSeek's own sidebar.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "*://chat.deepseek.com/*",
+    "https://api.deepseek.com/*",
+    "https://api.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://chat.deepseek.com/*"],
+      "js": ["dist/network-interceptor.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://chat.deepseek.com/*"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "action": {
+    "default_popup": "dist/popup/index.html",
+    "default_title": "DeepSeek Organizer"
+  },
+  "options_page": "dist/options/index.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*.png"],
+      "matches": ["*://chat.deepseek.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

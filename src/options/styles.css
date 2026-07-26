@@ -1,0 +1,441 @@
+/* options/styles.css — Full settings page.
+   Dark is the default token set; the light block below is applied when
+   main.ts stamps data-theme="light" on <html> from Settings.theme. */
+
+/* These MIRROR the --dso-* scale in src/ui/styles.css. The AI Review view is
+   mounted into this page inside a shadow root that uses those tokens directly,
+   so any drift here reads as two different products stacked in one window —
+   which is exactly what it used to look like: GitHub-dark greys with a cyan
+   accent at 6px radius outside, dso greys with a blue accent at 10px inside. */
+:root {
+  --bg-page: #14161b;                     /* --dso-bg */
+  --bg-card: #1a1d24;                     /* --dso-bg-surface */
+  --bg-elevated: #222632;                 /* --dso-bg-elevated */
+  --bg-input: #14161b;                    /* recessed against the card */
+  --border: rgba(255, 255, 255, 0.08);    /* --dso-border */
+  --border-light: rgba(255, 255, 255, 0.14);
+  --border-focus: #6aa6ff;                /* --dso-accent */
+  --hover: rgba(255, 255, 255, 0.05);     /* --dso-hover */
+  --hover-strong: rgba(255, 255, 255, 0.09);
+  --text: #e7e9ee;                        /* --dso-text (tab bar reads this) */
+  --text-primary: #e7e9ee;
+  --text-secondary: #9aa0aa;              /* --dso-text-secondary */
+  --text-label: #e7e9ee;
+  --text-inverse: #0a0c12;                /* --dso-text-inverse */
+  --accent: #6aa6ff;                      /* --dso-accent */
+  --accent-hover: #8cbaff;                /* --dso-accent-hover */
+  --accent-bg: rgba(106, 166, 255, 0.14);
+  --danger: #f05252;                      /* --dso-danger */
+  --success: #34d399;                     /* --dso-success */
+  --warning: #fbbf24;                     /* --dso-warning */
+  --radius: 10px;                         /* --dso-radius */
+  --radius-lg: 14px;                      /* --dso-radius-lg */
+  --ring: 0 0 0 3px rgba(106, 166, 255, 0.18); /* --dso-ring */
+}
+
+/* Light — mirrors the :host([data-dso-theme='light']) block in ui/styles.css,
+   for the same reason the dark scale above mirrors its dark one: the AI Review
+   view is a shadow root inside this page, and the two must not disagree. */
+:root[data-theme='light'] {
+  --bg-page: #f7f8fa;
+  --bg-card: #ffffff;
+  --bg-elevated: #f4f5f7;
+  --bg-input: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-light: rgba(0, 0, 0, 0.14);
+  --border-focus: #4d6bfe;
+  --hover: rgba(0, 0, 0, 0.04);
+  --hover-strong: rgba(0, 0, 0, 0.08);
+  --text: #1a1d23;
+  --text-primary: #1a1d23;
+  --text-secondary: #5c6470;
+  --text-label: #1a1d23;
+  --text-inverse: #ffffff;
+  --accent: #4d6bfe;
+  --accent-hover: #3b58f0;
+  --accent-bg: rgba(77, 107, 254, 0.10);
+  --danger: #e5484d;
+  --success: #1a9d6e;
+  --warning: #c98a00;
+  --ring: 0 0 0 3px rgba(77, 107, 254, 0.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.page-title h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Sections */
+.section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-label);
+  margin-bottom: 5px;
+}
+
+.form-group .hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="url"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--ring);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+/* Inline groups */
+.inline-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.inline-group .btn {
+  flex-shrink: 0;
+}
+
+.inline-group input,
+.inline-group select {
+  flex: 1;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.btn:active {
+  opacity: 0.8;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--hover-strong);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.btn-danger:hover {
+  background: rgba(240, 82, 82, 0.15);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.btn-icon:hover {
+  background: var(--hover);
+  color: var(--text-primary);
+}
+
+/* Checkbox */
+/* Kept for future settings; the only checkbox this page had ("Debug mode")
+   went with the Advanced section, whose other field configured selectors
+   nothing ever read. */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+/* Data actions row */
+.data-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Save button row */
+.save-row {
+  margin-top: 24px;
+  text-align: right;
+}
+
+.save-row .btn {
+  padding: 10px 28px;
+  font-size: 14px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 1000;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.toast:not(.hidden) {
+  animation: toastIn 0.25s ease-out;
+}
+
+.toast.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+}
+
+.toast.success {
+  background: var(--success);
+  color: var(--text-inverse);
+}
+
+.toast.error {
+  background: var(--danger);
+  color: var(--text-inverse);
+}
+
+.toast.info {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Spinner for test connection */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-light);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Import mode selector */
+.import-mode-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.import-mode-group label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.import-mode-group input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+.import-confirm-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   Section tabs (Settings / Pending / AI Review)
+   ============================================================ */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.tab-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.tab-btn--active {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.organizer-mount {
+  margin-top: 4px;
+}
+
+.organizer-mount[hidden] { display: none; }

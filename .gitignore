@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output — regenerate with `npm run build`
+dist/
+
+# Local editor / tooling config (machine-specific, not shared)
+.*/settings.local.json
+.vscode/
+.idea/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+
+# Secrets — the extension stores the API key in chrome.storage.local, never in
+# the repo, but keep the usual suspects out in case one is ever added locally.
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Data exported from the extension. These contain your real chat titles,
+# folder names and message excerpts — never commit one.
+deepseek-organizer-export-*.json

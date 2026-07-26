@@ -1,0 +1,19 @@
+{
+  "name": "deepseek-chat-organizer",
+  "version": "1.0.0",
+  "description": "Browser extension to organize DeepSeek chats with folders, batch operations, and AI-powered cleanup",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "watch": "node build.cjs --watch"
+  },
+  "dependencies": {
+    "preact": "^10.24.3"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.270",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.0"
+  }
+}

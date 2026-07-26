@@ -1,0 +1,1766 @@
+/* DeepSeek Chat Organizer — Shadow DOM Styles
+   Theme-adaptive: dark by default; the light override keys off the
+   data-dso-theme attribute that sidebar-inject.ts sets from the page's
+   measured background luminance (see the light block below).
+   Surfaces are solid (clean/minimal); only the dialog overlay blurs.
+   All tokens prefixed --dso-*. The options and popup pages mirror this same
+   scale in their own :root blocks — keep the three in step. */
+
+/* ============================================================
+   CSS Custom Properties — Dark (default)
+   ============================================================ */
+:host {
+  /* Surfaces — solid, slightly layered */
+  --dso-bg: #14161b;
+  --dso-bg-surface: #1a1d24;
+  --dso-bg-elevated: #222632;
+  --dso-bg-hover: rgba(255, 255, 255, 0.05);
+  --dso-bg-active: rgba(255, 255, 255, 0.09);
+  --dso-bg-overlay: rgba(0, 0, 0, 0.55);
+
+  /* Neutral tints (theme-driven — never hardcode white/black below) */
+  --dso-hover: rgba(255, 255, 255, 0.05);
+  --dso-hover-strong: rgba(255, 255, 255, 0.09);
+  --dso-field: rgba(255, 255, 255, 0.05);
+  --dso-subtle: rgba(0, 0, 0, 0.18);
+
+  /* Borders */
+  --dso-border: rgba(255, 255, 255, 0.08);
+  --dso-border-light: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --dso-text: #e7e9ee;
+  --dso-text-secondary: #9aa0aa;
+  --dso-text-muted: #6b727b;
+  --dso-text-inverse: #0a0c12;
+
+  /* Accent */
+  --dso-accent: #6aa6ff;
+  --dso-accent-hover: #8cbaff;
+  --dso-accent-bg: rgba(106, 166, 255, 0.14);
+  --dso-accent-bg-hover: rgba(106, 166, 255, 0.22);
+  --dso-ring: 0 0 0 3px rgba(106, 166, 255, 0.18);
+
+  /* Semantic colors */
+  --dso-danger: #f05252;
+  --dso-danger-hover: #f87b7b;
+  --dso-danger-bg: rgba(240, 82, 82, 0.15);
+  --dso-success: #34d399;
+  --dso-success-bg: rgba(52, 211, 153, 0.15);
+  --dso-warning: #fbbf24;
+  --dso-warning-bg: rgba(251, 191, 36, 0.15);
+  --dso-purple: #b07cf7;
+  --dso-purple-bg: rgba(176, 124, 247, 0.15);
+  --dso-orange: #f98c46;
+  --dso-orange-bg: rgba(249, 140, 70, 0.15);
+  --dso-blue: #6aa6ff;
+  --dso-blue-bg: rgba(106, 166, 255, 0.15);
+  --dso-gray: #8896a8;
+  --dso-gray-bg: rgba(136, 150, 168, 0.15);
+
+  /* Typography */
+  --dso-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  --dso-font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+  --dso-font-size-xs: 11px;
+  --dso-font-size-sm: 12px;
+  --dso-font-size: 13px;
+  --dso-font-size-lg: 14px;
+  --dso-font-size-xl: 16px;
+
+  /* Spacing */
+  --dso-spacing-xs: 4px;
+  --dso-spacing-sm: 8px;
+  --dso-spacing: 14px;
+  --dso-spacing-lg: 18px;
+  --dso-spacing-xl: 28px;
+
+  /* Radii — rounder for a modern feel */
+  --dso-radius-sm: 8px;
+  --dso-radius: 10px;
+  --dso-radius-lg: 14px;
+  --dso-radius-xl: 20px;
+
+  /* Shadows — soft */
+  --dso-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --dso-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --dso-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* Transitions */
+  --dso-transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --dso-transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --dso-panel-width: 360px;
+  --dso-toggle-width: 14px;
+  --dso-toggle-height: 84px;
+}
+
+/* ============================================================
+   CSS Custom Properties — Light (matches chat.deepseek.com)
+   Applied only when the host element carries data-dso-theme="light",
+   which applyHostTheme() (src/content/sidebar-inject.ts) sets from the
+   page's measured background luminance. Dark stays the default above,
+   so any surface that never runs the sync (e.g. the options page) keeps
+   the dark palette instead of silently flipping to light.
+
+   Do NOT key this off DeepSeek's markup: it has no .dark class on <html>
+   (it uses <body data-ds-dark-theme="dark">), so the old
+   `:host-context(html:not(.dark))` matched permanently and painted
+   near-black text onto DeepSeek's dark sidebar.
+   ============================================================ */
+:host([data-dso-theme='light']) {
+  --dso-bg: #ffffff;
+  --dso-bg-surface: #ffffff;
+  --dso-bg-elevated: #f4f5f7;
+  --dso-bg-hover: rgba(0, 0, 0, 0.04);
+  --dso-bg-active: rgba(0, 0, 0, 0.07);
+  --dso-bg-overlay: rgba(0, 0, 0, 0.32);
+
+  --dso-hover: rgba(0, 0, 0, 0.04);
+  --dso-hover-strong: rgba(0, 0, 0, 0.08);
+  --dso-field: #f4f5f7;
+  --dso-subtle: rgba(0, 0, 0, 0.03);
+
+  --dso-border: rgba(0, 0, 0, 0.08);
+  --dso-border-light: rgba(0, 0, 0, 0.14);
+
+  --dso-text: #1a1d23;
+  --dso-text-secondary: #5c6470;
+  --dso-text-muted: #8a929e;
+  --dso-text-inverse: #ffffff;
+
+  --dso-accent: #4d6bfe;
+  --dso-accent-hover: #3b58f0;
+  --dso-accent-bg: rgba(77, 107, 254, 0.10);
+  --dso-accent-bg-hover: rgba(77, 107, 254, 0.16);
+  --dso-ring: 0 0 0 3px rgba(77, 107, 254, 0.16);
+
+  --dso-danger: #e5484d;
+  --dso-danger-hover: #d63a3f;
+  --dso-danger-bg: rgba(229, 72, 77, 0.12);
+  --dso-success: #1a9d6e;
+  --dso-success-bg: rgba(26, 157, 110, 0.12);
+  --dso-warning: #c98a00;
+  --dso-warning-bg: rgba(201, 138, 0, 0.14);
+  --dso-purple: #7c3aed;
+  --dso-purple-bg: rgba(124, 58, 237, 0.12);
+  --dso-orange: #d97706;
+  --dso-orange-bg: rgba(217, 119, 6, 0.12);
+  --dso-blue: #4d6bfe;
+  --dso-blue-bg: rgba(77, 107, 254, 0.12);
+  --dso-gray: #6b7280;
+  --dso-gray-bg: rgba(107, 114, 128, 0.12);
+
+  --dso-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --dso-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --dso-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================================
+   Base reset (scoped to Shadow DOM)
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:host {
+  all: initial;
+  font-family: var(--dso-font);
+  font-size: var(--dso-font-size);
+  color: var(--dso-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessibility — reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Sidebar Section (in-flow, inside DeepSeek's left sidebar)
+   The host is a normal block element; .dso-sidebar is the visible
+   section. Modals (ContextMenu, ConfirmDialog, toast) are position:fixed
+   and escape to the viewport because no ancestor here is a containing
+   block (no backdrop-filter/filter/transform on the host or .dso-sidebar).
+   ============================================================ */
+.dso-root {
+  display: block;
+  width: 100%;
+}
+
+/* Matched to DeepSeek's own sidebar (measured live): transparent column with
+   2px side padding, 14px/40px rows at 12px radius, 12px sentence-case group
+   headings. The organizer paints no surface of its own so it reads as a native
+   section rather than a panel bolted on top. */
+.dso-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: transparent;
+  padding: 0 2px 2px;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.dso-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 0;
+  min-height: 26px;
+  user-select: none;
+}
+
+.dso-sidebar-collapse {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--dso-text-muted);
+  cursor: pointer;
+  border-radius: 8px;
+  outline: none;
+  flex-shrink: 0;
+  transition: background var(--dso-transition), color var(--dso-transition);
+}
+
+.dso-sidebar-collapse:hover {
+  background: var(--dso-hover);
+  color: var(--dso-text);
+}
+
+.dso-sidebar-collapse:focus-visible {
+  outline: 2px solid var(--dso-accent);
+  outline-offset: -2px;
+}
+
+.dso-sidebar-collapse svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  transition: transform var(--dso-transition);
+}
+
+.dso-sidebar-chevron--expanded {
+  transform: rotate(90deg);
+}
+
+/* Mirrors DeepSeek's "Pinned" / "7 Days" headings exactly. */
+.dso-sidebar-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dso-text-secondary);
+  letter-spacing: normal;
+}
+
+/* Capped and scrollable while the native chat list is also on screen: the
+   folder tree is a section above DeepSeek's own rows and must not push them
+   out of view. */
+.dso-sidebar-body {
+  display: flex;
+  flex-direction: column;
+  max-height: 45vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 2px;
+}
+
+/* ...but when our own list replaces the native one (a folder is selected, or a
+   search is running), that 45vh is the entire scroll window - which is why a
+   folder felt cramped next to All Chats, where DeepSeek's own full-height
+   scroller does the work. Nothing is competing for the space in that mode, so
+   the window opens up to the sidebar height instead.
+
+   Still a bounded scroller rather than `max-height: none`: our host is an
+   in-flow child of DeepSeek's virtualised scroll area, and letting a folder of
+   500 chats grow the section to several screens tall relies on that
+   virtualiser sizing itself from natural flow - which is not ours to assume.
+   The subtraction covers DeepSeek's sidebar header plus our own header and
+   search box. */
+.dso-sidebar-body--takeover {
+  max-height: calc(100vh - 200px);
+  min-height: 45vh;
+}
+
+.dso-sidebar-body::-webkit-scrollbar { width: 6px; }
+.dso-sidebar-body::-webkit-scrollbar-track { background: transparent; }
+.dso-sidebar-body::-webkit-scrollbar-thumb {
+  background: var(--dso-border-light);
+  border-radius: 3px;
+}
+.dso-sidebar-body { scrollbar-width: thin; scrollbar-color: var(--dso-border-light) transparent; }
+
+/* Options-page organizer mount (Pending / Review) */
+.dso-options-root {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  background: var(--dso-bg);
+  color: var(--dso-text);
+  border: 1px solid var(--dso-border);
+  border-radius: var(--dso-radius-lg);
+  overflow: hidden;
+}
+
+.dso-options-views {
+  display: flex;
+  flex-direction: column;
+  height: 60vh;
+}
+
+.dso-options-folder-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--dso-border);
+  flex-shrink: 0;
+}
+
+.dso-options-folder-label {
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text-secondary);
+}
+
+/* Review/API failures on the options page. Deliberately not a timed toast:
+   an API error is usually a config problem the user needs time to read. */
+.dso-options-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 12px 0;
+  padding: 9px 10px;
+  border: 1px solid var(--dso-danger-bg);
+  border-left: 3px solid var(--dso-danger);
+  border-radius: var(--dso-radius-sm);
+  background: var(--dso-danger-bg);
+  flex-shrink: 0;
+}
+
+.dso-options-banner-text {
+  flex: 1;
+  font-size: var(--dso-font-size-sm);
+  line-height: 1.45;
+  color: var(--dso-text);
+  word-break: break-word;
+}
+
+.dso-options-banner-close {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--dso-text-secondary);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.dso-options-banner-close:hover {
+  color: var(--dso-text);
+}
+
+.dso-options-folder-select {
+  flex: 1;
+  padding: 5px 8px;
+  background: var(--dso-field);
+  border: 1px solid var(--dso-border);
+  border-radius: var(--dso-radius-sm);
+  color: var(--dso-text);
+  font-family: inherit;
+  font-size: var(--dso-font-size-sm);
+  outline: none;
+}
+
+.dso-options-view {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ============================================================
+   Search Bar
+   ============================================================ */
+.dso-search {
+  position: relative;
+  padding: 2px 0 6px;
+  flex-shrink: 0;
+}
+
+.dso-search-input {
+  width: 100%;
+  padding: 8px 30px 8px 32px;
+  background: var(--dso-field);
+  border: 1px solid transparent;
+  border-radius: 12px; /* matches DeepSeek's row radius */
+  color: var(--dso-text);
+  font-size: 14px;
+  line-height: 22px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--dso-transition), background var(--dso-transition);
+}
+
+.dso-search-input:focus {
+  border-color: var(--dso-border-light);
+  background: var(--dso-hover-strong);
+}
+
+.dso-search-input::placeholder {
+  color: var(--dso-text-muted);
+}
+
+.dso-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  width: 14px;
+  height: 14px;
+  color: var(--dso-text-muted);
+  pointer-events: none;
+  transition: color var(--dso-transition);
+}
+
+.dso-search-input:focus ~ .dso-search-icon {
+  color: var(--dso-text-secondary);
+}
+
+.dso-search-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.dso-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 11px;
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: var(--dso-hover-strong);
+  color: var(--dso-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  transition: color var(--dso-transition), background var(--dso-transition);
+}
+
+.dso-search-clear:hover {
+  color: var(--dso-text);
+  background: var(--dso-bg-active);
+}
+
+.dso-search-clear svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+/* ============================================================
+   Folder Tree
+   ============================================================ */
+.dso-folder-tree {
+  padding: 0;
+  /* Never compressed by a sibling below it (the folder-contents list). The
+     sidebar body scrolls instead. */
+  flex: none;
+}
+
+.dso-folder-tree-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* A quiet row, not a dashed box — reads as an action in the list, not a form
+   control pasted into the sidebar. */
+.dso-new-folder-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  margin: 2px 0 0;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: var(--dso-text-muted);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--dso-transition), color var(--dso-transition);
+  outline: none;
+  width: 100%;
+  text-align: left;
+}
+
+.dso-new-folder-btn:hover,
+.dso-new-folder-btn:focus-visible {
+  color: var(--dso-text);
+  background: var(--dso-hover);
+}
+
+.dso-new-folder-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* ============================================================
+   Folder Item
+   ============================================================ */
+/* Same metrics as a native chat row: 14px text, 40px tall, 12px radius. */
+.dso-folder-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  margin: 1px 0;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--dso-transition), color var(--dso-transition);
+  position: relative;
+  outline: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dso-text);
+  min-height: 40px;
+  border-radius: 12px;
+}
+
+.dso-folder-item:hover {
+  background: var(--dso-hover);
+}
+
+.dso-folder-item:focus-visible {
+  outline: 2px solid var(--dso-accent);
+  outline-offset: -2px;
+}
+
+/* DeepSeek marks the active row with a neutral fill, not a colour wash. */
+.dso-folder-item--selected {
+  background: var(--dso-hover-strong);
+  color: var(--dso-text);
+}
+
+.dso-folder-item--selected:hover {
+  background: var(--dso-accent-bg-hover);
+}
+
+.dso-folder-item--drop-target {
+  background: var(--dso-accent-bg-hover);
+  outline: 1px dashed var(--dso-accent);
+  outline-offset: -1px;
+}
+
+.dso-folder-chevron {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dso-text-muted);
+  transition: transform var(--dso-transition);
+  flex-shrink: 0;
+}
+
+.dso-folder-chevron svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.dso-folder-chevron--expanded {
+  transform: rotate(90deg);
+}
+
+.dso-folder-chevron--placeholder {
+  visibility: hidden;
+}
+
+.dso-folder-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--dso-text-muted);
+}
+
+.dso-folder-item--selected .dso-folder-icon,
+.dso-folder-item:hover .dso-folder-icon {
+  color: var(--dso-text-secondary);
+}
+
+.dso-folder-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.dso-folder-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+/* A plain muted numeral — the filled pill read as a notification badge. */
+.dso-folder-count {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--dso-text-muted);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity var(--dso-transition);
+}
+
+.dso-folder-item:hover .dso-folder-count,
+.dso-folder-item--selected .dso-folder-count {
+  opacity: 1;
+}
+
+.dso-folder-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.dso-folder-rename-input {
+  flex: 1;
+  padding: 2px 6px;
+  background: var(--dso-bg-surface);
+  border: 1px solid var(--dso-accent);
+  border-radius: var(--dso-radius-sm);
+  color: var(--dso-text);
+  font-size: var(--dso-font-size-sm);
+  font-family: inherit;
+  outline: none;
+  min-width: 0;
+}
+
+/* ============================================================
+   Chat List
+   ============================================================ */
+/* ============================================================
+   Chat Item
+   ============================================================ */
+/* Organizer-owned search results (see SidebarOrganizer) — rendered instead of
+   the native list, which only ever holds the ~100 most recent chats.
+   Styled to the same metrics as a native row so results feel continuous with
+   the rest of the sidebar. */
+/* No scroller of its own. The sidebar body is the one scroll container, and in
+   search it runs in takeover mode (see .dso-sidebar-body--takeover) - a 52vh
+   box nested inside it only ever produced a second, smaller window. */
+.dso-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0;
+}
+
+.dso-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  color: var(--dso-text);
+  font-size: 14px;
+  line-height: 22px;
+  text-decoration: none;
+  transition: background var(--dso-transition);
+}
+
+.dso-result-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dso-result:hover {
+  background: var(--dso-hover);
+}
+
+/* Chats the AI filed away still show up in search — dimmed and badged so it's
+   obvious why they aren't in the main list. */
+.dso-result--useless .dso-result-title {
+  color: var(--dso-text-muted);
+}
+
+.dso-result-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--dso-hover-strong);
+  color: var(--dso-text-secondary);
+  user-select: none;
+}
+
+.dso-result-count {
+  padding: 2px 10px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dso-text-muted);
+  user-select: none;
+}
+/* ============================================================
+   Folder Contents (the selected folder's chats, with unfile controls)
+   ============================================================ */
+/* .dso-sidebar-body is the one scroll container in the sidebar. The contents
+   list deliberately has no max-height and no overflow of its own: a second
+   scroller nested inside it competed with the tree for the same 45vh, and
+   flex-shrink then collapsed the tree to a sliver. Both sections keep their
+   natural height and the body scrolls past them. */
+.dso-contents {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  margin-top: var(--dso-spacing-sm);
+  border-top: 1px solid var(--dso-border);
+  padding-top: var(--dso-spacing-sm);
+}
+
+.dso-contents-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dso-spacing-sm);
+}
+
+.dso-contents-empty-btn {
+  padding: 2px 8px;
+  border: 1px solid var(--dso-border);
+  border-radius: var(--dso-radius-sm);
+  background: transparent;
+  color: var(--dso-text-secondary);
+  font-family: inherit;
+  font-size: var(--dso-font-size-sm);
+  cursor: pointer;
+  transition: background var(--dso-transition), color var(--dso-transition);
+}
+
+.dso-contents-empty-btn:hover {
+  background: var(--dso-hover);
+  color: var(--dso-text);
+}
+
+.dso-contents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dso-contents-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 10px;
+  border-radius: 12px;
+  transition: background var(--dso-transition);
+}
+
+.dso-contents-row:hover {
+  background: var(--dso-hover);
+}
+
+.dso-contents-link {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  color: var(--dso-text);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dso-contents-score {
+  flex: none;
+  min-width: 20px;
+  text-align: center;
+  padding: 1px 5px;
+  border-radius: var(--dso-radius-sm);
+  background: var(--dso-gray-bg);
+  color: var(--dso-gray);
+  font-size: var(--dso-font-size-xs);
+  font-weight: 600;
+}
+
+.dso-contents-remove {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dso-radius-sm);
+  background: transparent;
+  color: var(--dso-text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dso-transition), background var(--dso-transition),
+    color var(--dso-transition);
+}
+
+.dso-contents-row:hover .dso-contents-remove,
+.dso-contents-remove:focus-visible {
+  opacity: 1;
+}
+
+.dso-contents-remove:hover {
+  background: var(--dso-hover-strong);
+  color: var(--dso-text);
+}
+
+.dso-contents-remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ============================================================
+   Batch Action Bar
+   ============================================================ */
+.dso-batch-btn {
+  padding: 6px 12px;
+  border-radius: var(--dso-radius);
+  border: 1px solid var(--dso-border);
+  background: var(--dso-field);
+  color: var(--dso-text);
+  font-size: var(--dso-font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--dso-transition);
+  white-space: nowrap;
+  outline: none;
+}
+
+.dso-batch-btn:hover,
+.dso-batch-btn:focus-visible {
+  border-color: var(--dso-accent);
+  background: var(--dso-accent-bg);
+  color: var(--dso-accent-hover);
+}
+/* ============================================================
+   Context Menu
+   ============================================================ */
+.dso-context-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1000005;
+  background: transparent;
+}
+
+.dso-context-menu {
+  position: fixed;
+  z-index: 1000006;
+  background: var(--dso-bg-elevated);
+  border: 1px solid var(--dso-border);
+  border-radius: var(--dso-radius-lg);
+  box-shadow: var(--dso-shadow-lg);
+  padding: 6px;
+  min-width: 184px;
+  max-width: 260px;
+  overflow: hidden;
+}
+
+.dso-context-item {
+  display: flex;
+  align-items: center;
+  gap: var(--dso-spacing-sm);
+  padding: 7px 10px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--dso-transition);
+  outline: none;
+  border-radius: var(--dso-radius-sm);
+}
+
+.dso-context-item:hover {
+  background: var(--dso-hover);
+}
+
+.dso-context-item:focus-visible {
+  background: var(--dso-hover);
+  outline: 2px solid var(--dso-accent);
+  outline-offset: -2px;
+}
+
+.dso-context-item--danger {
+  color: var(--dso-danger);
+}
+
+.dso-context-item--danger:hover {
+  background: var(--dso-danger-bg);
+}
+
+.dso-context-separator {
+  height: 1px;
+  background: var(--dso-border);
+  margin: 4px 0;
+}
+
+.dso-context-submenu {
+  position: relative;
+}
+
+.dso-context-submenu-arrow {
+  margin-left: auto;
+  width: 12px;
+  height: 12px;
+  color: var(--dso-text-muted);
+}
+
+.dso-context-submenu-arrow svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.dso-context-submenu-items {
+  position: absolute;
+  left: 100%;
+  top: -4px;
+  background: var(--dso-bg-elevated);
+  border: 1px solid var(--dso-border);
+  border-radius: var(--dso-radius-lg);
+  box-shadow: var(--dso-shadow-lg);
+  padding: 6px;
+  min-width: 160px;
+}
+
+/* ============================================================
+   Confirm Dialog
+   The overlay is fixed/viewport-sized; its own backdrop-filter is safe
+   because the dialog inside is a static flex item, not fixed.
+   ============================================================ */
+.dso-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1000010;
+  background: var(--dso-bg-overlay);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dso-spacing-xl);
+}
+
+.dso-dialog {
+  background: var(--dso-bg-surface);
+  border: 1px solid var(--dso-border);
+  border-radius: var(--dso-radius-xl);
+  box-shadow: var(--dso-shadow-lg);
+  padding: var(--dso-spacing-xl);
+  max-width: 400px;
+  width: 100%;
+}
+
+.dso-dialog-title {
+  font-size: var(--dso-font-size-xl);
+  font-weight: 600;
+  color: var(--dso-text);
+  margin-bottom: var(--dso-spacing-sm);
+}
+
+.dso-dialog-message {
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text-secondary);
+  margin-bottom: var(--dso-spacing-lg);
+  line-height: 1.5;
+}
+
+.dso-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--dso-spacing-sm);
+}
+
+.dso-dialog-btn {
+  padding: 8px 16px;
+  border-radius: var(--dso-radius);
+  border: 1px solid var(--dso-border);
+  background: var(--dso-field);
+  color: var(--dso-text);
+  font-size: var(--dso-font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--dso-transition), border-color var(--dso-transition);
+  outline: none;
+}
+
+.dso-dialog-btn:hover {
+  background: var(--dso-hover-strong);
+}
+
+.dso-dialog-btn:focus-visible {
+  outline: 2px solid var(--dso-accent);
+  outline-offset: 2px;
+}
+
+.dso-dialog-btn--primary {
+  background: var(--dso-accent);
+  color: #fff;
+  border-color: var(--dso-accent);
+}
+
+.dso-dialog-btn--primary:hover {
+  background: var(--dso-accent-hover);
+  border-color: var(--dso-accent-hover);
+}
+
+.dso-dialog-btn--danger {
+  background: var(--dso-danger);
+  color: #fff;
+  border-color: var(--dso-danger);
+}
+
+.dso-dialog-btn--danger:hover {
+  background: var(--dso-danger-hover);
+  border-color: var(--dso-danger-hover);
+}
+
+.dso-dialog-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Erase-by-confidence dialog
+   ============================================================ */
+.dso-purge {
+  max-width: 420px;
+}
+
+.dso-purge-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dso-spacing-sm);
+  margin-bottom: var(--dso-spacing);
+}
+
+.dso-purge-label {
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text-secondary);
+}
+
+.dso-purge-input {
+  width: 64px;
+  padding: 6px 8px;
+  border-radius: var(--dso-radius-sm);
+  border: 1px solid var(--dso-border);
+  background: var(--dso-field);
+  color: var(--dso-text);
+  font-family: inherit;
+  font-size: var(--dso-font-size);
+  outline: none;
+}
+
+.dso-purge-input:focus-visible {
+  border-color: var(--dso-accent);
+  box-shadow: var(--dso-ring);
+}
+
+.dso-purge-summary {
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text);
+  margin-bottom: var(--dso-spacing-sm);
+}
+
+.dso-purge-note {
+  color: var(--dso-text-muted);
+}
+
+.dso-purge-list {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid var(--dso-border);
+  border-radius: var(--dso-radius-sm);
+  margin-bottom: var(--dso-spacing);
+}
+
+.dso-purge-item {
+  display: flex;
+  align-items: center;
+  gap: var(--dso-spacing-sm);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--dso-border);
+}
+
+.dso-purge-item:last-child {
+  border-bottom: none;
+}
+
+.dso-purge-score {
+  flex: none;
+  min-width: 22px;
+  text-align: center;
+  padding: 1px 4px;
+  border-radius: var(--dso-radius-sm);
+  background: var(--dso-danger-bg);
+  color: var(--dso-danger);
+  font-size: var(--dso-font-size-xs);
+  font-weight: 600;
+}
+
+.dso-purge-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dso-purge-warning {
+  padding: 8px 10px;
+  border-radius: var(--dso-radius-sm);
+  background: var(--dso-danger-bg);
+  color: var(--dso-danger);
+  font-size: var(--dso-font-size-sm);
+  font-weight: 500;
+  margin-bottom: var(--dso-spacing);
+}
+
+/* ============================================================
+   Review Candidate Cards
+   ============================================================ */
+.dso-review-candidate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dso-spacing-sm);
+  padding: var(--dso-spacing) var(--dso-spacing-lg);
+  border-bottom: 1px solid var(--dso-border);
+  transition: background var(--dso-transition);
+}
+
+.dso-review-candidate:hover {
+  background: var(--dso-hover);
+}
+
+.dso-review-candidate--selected {
+  background: var(--dso-accent-bg);
+}
+
+.dso-review-candidate-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dso-spacing-sm);
+}
+
+.dso-review-checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--dso-accent);
+  cursor: pointer;
+}
+
+.dso-review-title {
+  flex: 1;
+  font-size: var(--dso-font-size-sm);
+  font-weight: 500;
+  color: var(--dso-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dso-review-reason-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--dso-font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.dso-review-reason-badge--inactive { background: var(--dso-danger-bg); color: var(--dso-danger); }
+.dso-review-reason-badge--very_short { background: var(--dso-orange-bg); color: var(--dso-orange); }
+.dso-review-reason-badge--greeting_only { background: var(--dso-warning-bg); color: var(--dso-warning); }
+.dso-review-reason-badge--abandoned { background: var(--dso-purple-bg); color: var(--dso-purple); }
+.dso-review-reason-badge--duplicate { background: var(--dso-blue-bg); color: var(--dso-blue); }
+.dso-review-reason-badge--low_value { background: var(--dso-gray-bg); color: var(--dso-gray); }
+
+.dso-review-confidence {
+  display: flex;
+  align-items: center;
+  gap: var(--dso-spacing-sm);
+  font-size: var(--dso-font-size-xs);
+  color: var(--dso-text-muted);
+}
+
+.dso-review-confidence-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--dso-hover-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dso-review-confidence-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width var(--dso-transition-slow);
+}
+
+.dso-review-confidence-fill--low { background: var(--dso-danger); }
+.dso-review-confidence-fill--medium { background: var(--dso-warning); }
+.dso-review-confidence-fill--high { background: var(--dso-success); }
+
+.dso-review-confidence-label {
+  flex-shrink: 0;
+  min-width: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dso-review-explanation {
+  font-size: var(--dso-font-size-xs);
+  color: var(--dso-text-secondary);
+  line-height: 1.5;
+  padding-left: 24px;
+}
+
+/* ============================================================
+   Deletion Queue Items
+   ============================================================ */
+/* Status badges for deletion items */
+/* ============================================================
+   Empty States
+   ============================================================ */
+.dso-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dso-spacing-sm);
+  padding: var(--dso-spacing-xl) var(--dso-spacing-lg);
+  text-align: center;
+  min-height: 120px;
+}
+
+.dso-empty-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--dso-text-muted);
+  opacity: 0.4;
+}
+
+.dso-empty-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+
+.dso-empty-text {
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text-muted);
+  line-height: 1.5;
+}
+
+.dso-empty-subtext {
+  font-size: var(--dso-font-size-xs);
+  color: var(--dso-text-muted);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   Loading Spinner
+   ============================================================ */
+@keyframes dso-spin {
+  to { transform: rotate(360deg); }
+}
+
+.dso-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dso-spacing-xl);
+}
+
+.dso-spinner-circle {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--dso-border);
+  border-top-color: var(--dso-accent);
+  border-radius: 50%;
+  animation: dso-spin 0.8s linear infinite;
+}
+
+.dso-spinner--inline {
+  display: inline-flex;
+  padding: 0;
+}
+
+.dso-spinner--inline .dso-spinner-circle {
+  width: 14px;
+  height: 14px;
+  border-width: 1.5px;
+}
+
+.dso-spinner-label {
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text-secondary);
+  margin-left: var(--dso-spacing-sm);
+}
+
+/* ============================================================
+   Error Toast
+   ============================================================ */
+@keyframes dso-slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.dso-toast {
+  position: fixed;
+  bottom: var(--dso-spacing-lg);
+  right: var(--dso-spacing-lg);
+  z-index: 1000015;
+  display: flex;
+  align-items: center;
+  gap: var(--dso-spacing-sm);
+  padding: var(--dso-spacing) var(--dso-spacing-lg);
+  background: var(--dso-bg-elevated);
+  border: 1px solid var(--dso-danger);
+  border-radius: var(--dso-radius-lg);
+  box-shadow: var(--dso-shadow-lg);
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text);
+  animation: dso-slide-in 0.3s ease;
+  max-width: 320px;
+}
+
+.dso-toast-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--dso-danger);
+  flex-shrink: 0;
+}
+
+.dso-toast-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.dso-toast-message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.dso-toast-close {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: var(--dso-text-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color var(--dso-transition), background var(--dso-transition);
+}
+
+.dso-toast-close:hover {
+  color: var(--dso-text);
+  background: var(--dso-hover);
+}
+
+.dso-toast-close svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* ============================================================
+   Onboarding Banner
+   ============================================================ */
+.dso-onboarding {
+  display: flex;
+  align-items: center;
+  gap: var(--dso-spacing-sm);
+  padding: var(--dso-spacing-sm) var(--dso-spacing-lg);
+  background: var(--dso-accent-bg);
+  border-bottom: 1px solid var(--dso-border);
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text);
+  line-height: 1.5;
+}
+
+.dso-onboarding-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--dso-accent);
+  flex-shrink: 0;
+}
+
+.dso-onboarding-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dso-onboarding-text {
+  flex: 1;
+}
+
+.dso-onboarding-dismiss {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: var(--dso-text-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color var(--dso-transition), background var(--dso-transition);
+}
+
+.dso-onboarding-dismiss:hover {
+  color: var(--dso-text);
+  background: var(--dso-hover);
+}
+
+.dso-onboarding-dismiss svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* ============================================================
+   Scrollbar Styling
+   ============================================================ */
+/* (Sidebar body scrollbar is styled with the .dso-sidebar-body rules above.) */
+
+/* ============================================================
+   Deletion View Filters
+   ============================================================ */
+.dso-filter-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--dso-border);
+  background: transparent;
+  color: var(--dso-text-secondary);
+  font-size: var(--dso-font-size-xs);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--dso-transition), color var(--dso-transition),
+    border-color var(--dso-transition);
+  white-space: nowrap;
+  outline: none;
+}
+
+.dso-filter-btn:hover {
+  background: var(--dso-hover);
+  color: var(--dso-text);
+}
+
+.dso-filter-btn--active {
+  background: var(--dso-accent-bg);
+  color: var(--dso-accent);
+  border-color: var(--dso-accent);
+}
+
+.dso-filter-btn--active:hover {
+  background: var(--dso-accent-bg-hover);
+}
+
+.dso-process-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dso-spacing-xs);
+  margin: var(--dso-spacing) var(--dso-spacing-lg);
+  padding: 8px 16px;
+  background: var(--dso-danger-bg);
+  border: 1px solid var(--dso-danger);
+  border-radius: var(--dso-radius);
+  color: var(--dso-danger);
+  font-size: var(--dso-font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--dso-transition), color var(--dso-transition);
+  outline: none;
+}
+
+.dso-process-btn:hover {
+  background: var(--dso-danger);
+  color: #fff;
+}
+
+.dso-process-btn:focus-visible {
+  outline: 2px solid var(--dso-danger);
+  outline-offset: 2px;
+}
+
+.dso-process-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* ============================================================
+   Review View
+   ============================================================ */
+.dso-review-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dso-spacing-lg);
+  padding: var(--dso-spacing-xl) var(--dso-spacing-lg);
+  text-align: center;
+}
+
+.dso-review-setup-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--dso-text-muted);
+  opacity: 0.35;
+}
+
+.dso-review-setup-icon svg {
+  width: 48px;
+  height: 48px;
+  fill: currentColor;
+}
+
+.dso-review-setup-text {
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text-secondary);
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+.dso-review-setup-link {
+  color: var(--dso-accent);
+  text-decoration: none;
+}
+
+.dso-review-setup-link:hover {
+  text-decoration: underline;
+}
+
+.dso-review-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--dso-spacing-sm) var(--dso-spacing-lg);
+  border-bottom: 1px solid var(--dso-border);
+  font-size: var(--dso-font-size-sm);
+  color: var(--dso-text-secondary);
+  flex-shrink: 0;
+}
+
+.dso-review-summary-flag {
+  font-weight: 500;
+}
+
+.dso-review-action-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--dso-spacing-sm);
+  padding: var(--dso-spacing-sm) var(--dso-spacing-lg);
+  border-top: 1px solid var(--dso-border);
+  background: var(--dso-bg-surface);
+  flex-shrink: 0;
+}
+
+.dso-review-run-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--dso-spacing-xs);
+  padding: 8px 16px;
+  background: var(--dso-accent);
+  border: none;
+  border-radius: var(--dso-radius);
+  color: #fff;
+  font-size: var(--dso-font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--dso-transition);
+  outline: none;
+}
+
+.dso-review-run-btn:hover:not(:disabled) {
+  background: var(--dso-accent-hover);
+}
+
+.dso-review-run-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dso-review-run-btn:focus-visible {
+  outline: 2px solid var(--dso-accent);
+  outline-offset: 2px;
+}
+
+.dso-review-run-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.dso-review-keepalive {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dso-spacing-xs);
+  padding: 2px 8px;
+  background: var(--dso-accent-bg);
+  border-radius: 999px;
+  font-size: var(--dso-font-size-xs);
+  color: var(--dso-accent);
+}
+
+.dso-review-candidates {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   Privacy Notice
+   ============================================================ */
+.dso-privacy-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dso-spacing-sm);
+  padding: var(--dso-spacing) var(--dso-spacing-lg);
+  background: var(--dso-subtle);
+  border-top: 1px solid var(--dso-border);
+  font-size: var(--dso-font-size-xs);
+  color: var(--dso-text-muted);
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.dso-privacy-notice-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--dso-text-muted);
+}
+
+.dso-privacy-notice-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.dso-privacy-notice-text {
+  flex: 1;
+}
+
+.dso-privacy-link {
+  color: var(--dso-accent);
+  text-decoration: none;
+}
+
+.dso-privacy-link:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+.dso-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.dso-hidden {
+  display: none !important;
+}
+
+.dso-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--dso-bg-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--dso-spacing-sm);
+  z-index: 10;
+}

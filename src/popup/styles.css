@@ -1,0 +1,181 @@
+/* popup/styles.css — Dark theme, compact layout */
+
+/* Mirrors the --dso-* scale in src/ui/styles.css, same as options/styles.css.
+   This file used to carry a third palette entirely — navy (#1a1a2e / #16213e /
+   #0f3460) with a cyan accent — so the popup, the settings page and the
+   in-page sidebar each looked like a different extension. */
+:root {
+  --bg-primary: #14161b;                  /* --dso-bg */
+  --bg-secondary: #1a1d24;                /* --dso-bg-surface */
+  --bg-card: #222632;                     /* --dso-bg-elevated */
+  --text-primary: #e7e9ee;                /* --dso-text */
+  --text-secondary: #9aa0aa;              /* --dso-text-secondary */
+  --text-inverse: #0a0c12;                /* --dso-text-inverse */
+  --accent: #6aa6ff;                      /* --dso-accent */
+  --accent-hover: #8cbaff;                /* --dso-accent-hover */
+  --border: rgba(255, 255, 255, 0.08);    /* --dso-border */
+  --hover: rgba(255, 255, 255, 0.05);     /* --dso-hover */
+  --success: #34d399;                     /* --dso-success */
+  --warning: #fbbf24;                     /* --dso-warning */
+  --danger: #f05252;                      /* --dso-danger */
+  --radius: 10px;                         /* --dso-radius */
+}
+
+/* Light — set by popup/main.ts from Settings.theme, mirroring the light block
+   in ui/styles.css. Appearance is one global setting; the popup honouring a
+   different one than the sidebar is what "mirrors the scale" was meant to
+   prevent. */
+:root[data-theme='light'] {
+  --bg-primary: #f7f8fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #f4f5f7;
+  --text-primary: #1a1d23;
+  --text-secondary: #5c6470;
+  --text-inverse: #ffffff;
+  --accent: #4d6bfe;
+  --accent-hover: #3b58f0;
+  --border: rgba(0, 0, 0, 0.08);
+  --hover: rgba(0, 0, 0, 0.04);
+  --success: #1a9d6e;
+  --warning: #c98a00;
+  --danger: #e5484d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  min-height: 200px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+#app {
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.header-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.header h1 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.stat-value {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.btn:active {
+  opacity: 0.8;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--hover);
+}
+
+.footer {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.status-msg {
+  text-align: center;
+  font-size: 12px;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+}
+
+.status-msg.success {
+  background: rgba(102, 187, 106, 0.15);
+  color: var(--success);
+}
+
+.status-msg.error {
+  background: rgba(244, 67, 54, 0.15);
+  color: var(--danger);
+}
