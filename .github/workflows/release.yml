@@ -1,0 +1,55 @@
+name: Release extension ZIP
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build extension
+        run: npm run build
+
+      - name: Create installable ZIP
+        run: |
+          staging_dir="$(mktemp -d)"
+          cp manifest.json "$staging_dir/"
+          cp -R icons dist "$staging_dir/"
+          (
+            cd "$staging_dir"
+            zip -r "$GITHUB_WORKSPACE/deepseek-chat-organizer.zip" .
+          )
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" \
+              deepseek-chat-organizer.zip \
+              --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              deepseek-chat-organizer.zip \
+              --generate-notes \
+              --title "DeepSeek Chat Organizer $GITHUB_REF_NAME" \
+              --verify-tag
+          fi

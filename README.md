@@ -54,7 +54,18 @@ Read this before enabling AI review.
 If you export your data from the settings page, the resulting JSON contains real
 chat titles and excerpts — `.gitignore` excludes it, but don't share it.
 
-## Install
+## Install without npm
+
+1. Download `deepseek-chat-organizer.zip` from the
+   [latest GitHub release](https://github.com/aldzandrtc/organizedeepseek/releases/latest).
+2. Unzip it somewhere permanent.
+3. Open `chrome://extensions`.
+4. Enable **Developer mode**.
+5. Choose **Load unpacked** and select the extracted folder.
+
+Node.js and npm are not required when installing a release build.
+
+## Build from source
 
 ```bash
 npm install
@@ -92,6 +103,11 @@ npm run build      # bundle + typecheck
 npm run typecheck  # types only
 npm run watch      # rebuild on change
 ```
+
+Pushing a version tag such as `v1.0.0` runs
+`.github/workflows/release.yml`. GitHub Actions builds the extension and
+publishes an installable `deepseek-chat-organizer.zip` containing only the
+runtime files. End users do not need Node.js or npm.
 
 ### Layout
 
